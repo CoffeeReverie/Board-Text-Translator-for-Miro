@@ -311,5 +311,5 @@ createServer(async (req, res) => {
 
   await serveStatic(req, res);
 }).listen(port, () => {
-  console.log(`Miro Auto Translator running at http://localhost:${port}/`);
+  console.log(`Board Text Translator for Miro running at http://localhost:${port}/`);
 });

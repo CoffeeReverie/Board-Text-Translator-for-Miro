@@ -16,7 +16,7 @@ const state = {
   ])
 };
 
-const SETTINGS_KEY = 'miro-auto-translator-settings-v1';
+const SETTINGS_KEY = 'board-text-translator-for-miro-settings-v1';
 
 const selectors = {
   status: document.querySelector('#runtime-status'),
@@ -831,7 +831,7 @@ async function scanSelection() {
 
 function formatTxt() {
   const blocks = [];
-  blocks.push('# Miro Auto Translator 条目导出');
+  blocks.push('# Board Text Translator for Miro 条目导出');
   blocks.push('# 请在每个“译文”块的 <<<TRANSLATION 和 TRANSLATION>>> 之间填写译文。');
   blocks.push('# 请保留 id / type / index 行，以便导入时准确匹配 Miro 对象。');
   blocks.push('');
@@ -1165,7 +1165,7 @@ async function translateAndDuplicate() {
     const { created, errors } = await createItemsFromTranslations(translations, prepareErrors);
 
     if (errors.length) {
-      console.warn('Miro Auto Translator copy errors:', errors);
+      console.warn('Board Text Translator for Miro copy errors:', errors);
       showErrorReport(errors);
       setStatus(`翻译完成，已创建 ${created} 个复制体，${errors.length} 个失败。请查看下方错误报告。`);
     } else {

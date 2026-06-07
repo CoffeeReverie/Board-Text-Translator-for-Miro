@@ -1,4 +1,4 @@
-# Miro Auto Translator
+# Board Text Translator for Miro
 
 一个 Miro Web SDK app，用于扫描当前选中区域或 Frame 内的文本条目，导出可回填的 TXT，或调用大模型翻译后在原对象旁边创建译文对象。
 
@@ -46,7 +46,7 @@ http://localhost:3000/icon.svg
    - `boardPicker.allowedDomains: localhost`
    - `icons.outline` 有 SVG 内容
 5. 保存后点击 `Install app and get OAuth token`。
-6. 回到 Miro board，点左下角 Plus / Apps，搜索 `Miro Auto Translator` 并打开。
+6. 回到 Miro board，点左下角 Plus / Apps，搜索 `Board Text Translator for Miro` 并打开。
 
 本地开发时 Miro 支持 `http://localhost`。如果 board 里找不到 app，优先检查 app 安装的 team 是否和 board 所在 team 一致。
 
