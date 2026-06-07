@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Miro Auto Translator</title>
+    <link rel="stylesheet" href="./panel.css">
+    <script src="https://miro.com/app/static/sdk/v2/miro.js"></script>
+    <script src="./panel.js" defer></script>
+  </head>
+  <body>
+    <main class="panel">
+      <header class="topbar">
+        <div>
+          <h1>Miro Auto Translator</h1>
+          <p id="runtime-status">选择一组对象或一个 Frame 后开始扫描。</p>
+        </div>
+        <button id="refresh-button" type="button" title="扫描当前选择">扫描</button>
+      </header>
+
+      <div class="panel-body">
+        <section id="summary" class="summary" aria-label="统计"></section>
+
+        <section class="actions" aria-label="操作">
+          <button id="export-button" type="button">导出条目</button>
+          <button id="import-button" type="button">导入条目翻译</button>
+          <button id="translate-button" type="button">翻译</button>
+          <input id="import-file" type="file" accept=".txt,text/plain" hidden>
+        </section>
+
+        <section class="settings" aria-label="翻译设置">
+          <label>
+            源语言
+            <select id="source-language"></select>
+          </label>
+
+          <label>
+            目标语言
+            <select id="target-language"></select>
+          </label>
+
+          <label>
+            Provider
+            <select id="provider"></select>
+          </label>
+
+          <label>
+            Base URL
+            <input id="endpoint" type="url" placeholder="https://api.openai.com/v1">
+          </label>
+
+          <label>
+            Model
+            <input id="model" type="text" placeholder="gpt-4.1-mini / qwen2.5:7b">
+          </label>
+
+          <label>
+            API Key
+            <input id="api-key" type="password" placeholder="仅 OpenAI-compatible Provider 需要">
+          </label>
+
+          <label>
+            提示词
+            <textarea id="custom-prompt" rows="4" placeholder="可选：补充翻译风格、术语表、保留词等要求。"></textarea>
+          </label>
+
+          <label>
+            译文位置
+            <select id="placement">
+              <option value="right">右侧</option>
+              <option value="left">左侧</option>
+              <option value="top">上方</option>
+              <option value="bottom">下方</option>
+            </select>
+          </label>
+
+          <section class="color-settings" aria-label="复制体颜色">
+            <h2>复制体颜色</h2>
+            <div id="color-groups" class="color-groups"></div>
+          </section>
+        </section>
+
+        <section class="preview" aria-label="预览">
+          <h2>条目预览</h2>
+          <div id="error-report" class="error-report" hidden></div>
+          <div id="preview-list" class="preview-list"></div>
+        </section>
+      </div>
+    </main>
+  </body>
+</html>
